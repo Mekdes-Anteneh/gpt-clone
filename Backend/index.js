@@ -9,12 +9,20 @@ const app = express();
 // HTTP endpoints and handle frontend requests.
 // use it to register middleware, routes, and server configurations.
 
+const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
 app.use(
     cors({
-        origin: process.env.FRONTEND_URL || 'http://localhost:5173'
+        origin: allowedOrigins
     })
 )
 
+app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'ok' });
+});
 
 app.use(express.json())
 // express.json() parses the incoming JSON request body and makes it accessible through
@@ -60,6 +68,8 @@ const startServer = async () =>{
 });
     } catch (error) {
         console.error('error starting server:', error.message);
+        await db.end();
+        process.exitCode = 1;
     }
     // If the database connection fails or another synchronous startup operation throws an error, this block catches it and logs the error message.
 }

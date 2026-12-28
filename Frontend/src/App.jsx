@@ -7,8 +7,17 @@ import axios from "axios";
 import ChatInput from "./components/ChatInput/ChatInput";
 
 // Backend API URL: Vite reads VITE_ variables when the frontend is built.
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:3001";
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim();
+
+if (import.meta.env.PROD && !configuredApiBaseUrl) {
+  throw new Error(
+    "Set VITE_API_BASE_URL to the deployed backend origin before building.",
+  );
+}
+
+const API_BASE_URL = (
+  configuredApiBaseUrl || "http://localhost:3001"
+).replace(/\/+$/, "");
 
 // aman godana acadami
 function App() {
