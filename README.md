@@ -34,7 +34,7 @@ Create the hosted database and apply [`Backend/db/schema.sql`](Backend/db/schema
 - Install command: `npm install`
 - Build command: `npm run build`
 - Publish/output directory: `dist`
-- Set `VITE_API_BASE_URL` to the backend's public origin, for example `https://your-api.example.com` (no `/api` suffix).
+- `VITE_API_BASE_URL` can be set to the backend's public origin (no `/api` suffix). If it is unset in production, the frontend defaults to `https://backend-bg5g.vercel.app`.
 
 Vite embeds `VITE_API_BASE_URL` into the frontend at build time. Set it before building or redeploy after changing it. The backend's `FRONTEND_URL` must match the deployed frontend origin so browser requests pass CORS checks.
 
